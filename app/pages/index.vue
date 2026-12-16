@@ -1,11 +1,7 @@
 <script setup lang="ts">
-import type { RankingResponse } from '#shared/types/wrapped'
-
 useSeoMeta({
   title: 'Início',
 })
-
-const { data: ranking, pending } = await useFetch<RankingResponse>('/api/ranking')
 </script>
 
 <template>
@@ -33,12 +29,12 @@ const { data: ranking, pending } = await useFetch<RankingResponse>('/api/ranking
       <GenerateForm />
     </section>
 
-    <!-- Lista dos Wrappeds mais vistos -->
+    <!-- Dois blocos assíncronos independentes -->
     <section class="space-y-6">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="font-display text-2xl font-bold text-white">Wrappeds mais vistos</h2>
-          <p class="text-sm text-zinc-400">Explore retrospectivas recentes geradas pela comunidade</p>
+          <h2 class="font-display text-2xl font-bold text-white">Destaques da comunidade</h2>
+          <p class="text-sm text-zinc-400">Carregamento independente de mais vistos e mais reagidos</p>
         </div>
         <NuxtLink
           to="/ranking"
@@ -48,45 +44,9 @@ const { data: ranking, pending } = await useFetch<RankingResponse>('/api/ranking
         </NuxtLink>
       </div>
 
-      <div v-if="pending" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div
-          v-for="n in 3"
-          :key="n"
-          class="h-28 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-900/50"
-        />
-      </div>
-
-      <div
-        v-else-if="!ranking || ranking.mostViewed.length === 0"
-        class="rounded-2xl border border-dashed border-zinc-800 p-8 text-center text-sm text-zinc-400"
-      >
-        Nenhum Wrapped gerado ainda. Seja o primeiro digitando seu usuário acima!
-      </div>
-
-      <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <NuxtLink
-          v-for="item in ranking.mostViewed.slice(0, 6)"
-          :key="item.id"
-          :to="`/${item.username}`"
-          class="group flex items-center gap-4 rounded-2xl border border-zinc-800/90 bg-zinc-900/60 p-4 hover:border-emerald-400/50 hover:bg-zinc-900 transition"
-        >
-          <img
-            :src="item.avatarUrl"
-            :alt="item.name"
-            class="h-14 w-14 rounded-xl object-cover border border-zinc-700"
-          />
-          <div class="min-w-0 flex-1">
-            <p class="font-display font-bold text-white truncate group-hover:text-emerald-300 transition">
-              {{ item.name }}
-            </p>
-            <p class="text-xs text-zinc-400 truncate">@{{ item.username }}</p>
-            <div class="mt-1.5 flex items-center gap-3 text-xs text-zinc-400">
-              <span>👁️ {{ item.views }}</span>
-              <span>⭐ {{ item.totalStars }}</span>
-              <span>🔥 {{ item.totalReactions }}</span>
-            </div>
-          </div>
-        </NuxtLink>
+      <div class="grid gap-6 md:grid-cols-2">
+        <HomeTopViewed :limit="5" />
+        <HomeTopReacted :limit="5" />
       </div>
     </section>
   </div>

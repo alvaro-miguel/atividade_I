@@ -22,17 +22,19 @@ if (!STORY_SCREENS.includes(tela.value)) {
   })
 }
 
-const { data: wrapped, refresh } = await useFetch<WrappedWithReactions>(
+const { data: wrapped, pending, error, refresh } = useLazyFetch<WrappedWithReactions>(
   () => `/api/wrapped/${encodeURIComponent(usuario.value)}`,
 )
 
-if (!wrapped.value) {
-  throw createError({
-    statusCode: 404,
-    statusMessage: `Wrapped não encontrado para "@${usuario.value}".`,
-    fatal: true,
-  })
-}
+watchEffect(() => {
+  if (!pending.value && (error.value || !wrapped.value)) {
+    throw createError({
+      statusCode: error.value?.statusCode || 404,
+      statusMessage: error.value?.statusMessage || `Wrapped não encontrado para "@${usuario.value}".`,
+      fatal: true,
+    })
+  }
+})
 
 useSeoMeta({
   title: () => `@${wrapped.value?.username || usuario.value} · ${tela.value}`,
@@ -104,8 +106,10 @@ function closeShareModal() {
 </script>
 
 <template>
+  <StorySkeleton v-if="pending && !wrapped" />
+
   <StoryPlayer
-    v-if="wrapped"
+    v-else-if="wrapped"
     :username="wrapped.username"
     :current-screen="tela"
     :disable-auto-advance="tela === 'resumo' || showShareModal"

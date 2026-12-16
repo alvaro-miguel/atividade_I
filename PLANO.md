@@ -187,7 +187,7 @@ atividade_I/
 - **Arquivos:** `app/components/StorySkeleton.vue`, `app/components/HomeTopViewed.vue`, `app/components/HomeTopReacted.vue`, `app/pages/index.vue`, `app/pages/ranking.vue`.
 - **Validação:** Simular latência na rede (DevTools) e confirmar carregamento progressivo independente dos blocos e skeletons nas telas.
 - **Commit sugerido:** `feat: adiciona skeletons e carregamento assincrono independente na Home e Ranking`
-- **O que aprendi:** _(preencher ao concluir a etapa)_
+- **O que aprendi:** O `useLazyFetch` no Nuxt evita bloquear a navegação enquanto os dados carregam, entregando o equivalente ao `loading.tsx` e `<Suspense>` do Next.js. Cada bloco (`HomeTopViewed` e `HomeTopReacted`) possui sua própria `key`, seu próprio `pending` e seu próprio skeleton, além de `<NuxtLoadingIndicator />` global e `StorySkeleton` nas telas dos stories.
 
 ---
 
