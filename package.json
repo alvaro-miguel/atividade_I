@@ -1,0 +1,28 @@
+{
+  "name": "github-wrapped-nuxt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@nuxt/fonts": "latest",
+    "@supabase/supabase-js": "^2.49.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "lucide-vue-next": "latest",
+    "nuxt": "^4.0.0",
+    "tailwindcss": "^4.0.0",
+    "vue": "latest",
+    "vue-router": "latest",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "vue-tsc": "^2.2.0"
+  }
+}
