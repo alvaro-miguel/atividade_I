@@ -198,7 +198,7 @@ atividade_I/
 - **Arquivos:** `app/error.vue`, `app/pages/[usuario]/index.vue`, `app/pages/[usuario]/[tela].vue`, `server/utils/github.ts`.
 - **Validação:** Testar um usuário inexistente (ex: `/usuario-que-nao-existe-xyz-99999`) → tela 404 customizada; simular erro 403/429 → boundary com "Tentar de novo".
 - **Commit sugerido:** `feat: implementa pagina 404 customizada e error boundary com retry`
-- **O que aprendi:** _(preencher ao concluir a etapa)_
+- **O que aprendi:** O Nuxt centraliza erros fatais e de rota em `app/error.vue` (recebendo `NuxtError` e limpando com `clearError({ redirect })`), substituindo `not-found.tsx` e `error.tsx` globais. Para erros recuperáveis em tempo de renderização no cliente, `<NuxtErrorBoundary>` isola a falha e oferece `clearError()` para tentar novamente sem derrubar o layout inteiro.
 
 ---
 
