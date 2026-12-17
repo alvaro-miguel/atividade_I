@@ -207,4 +207,4 @@ atividade_I/
 - **Arquivos:** `README.md`, ajustes finais de UI/UX.
 - **Validação:** `npm run build` sem erros; app funcionando na URL pública da Vercel; todas as rotas e APIs testadas em produção.
 - **Commit sugerido:** `docs: adiciona README completo e ajustes finais para deploy na Vercel`
-- **O que aprendi:** _(preencher ao concluir a etapa)_
+- **O que aprendi:** O build de produção do Nuxt (`nuxt build`) compila o frontend Vue e o servidor Nitro em `.output/`, pronto para deploy zero-config na Vercel. Documentar o mapeamento entre Next.js e Nuxt no `README.md` consolida a compreensão de como cada recurso arquitetural funciona nos dois ecossistemas.
